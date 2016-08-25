@@ -21,13 +21,13 @@ Create project "MemberSignup", and then follow the steps below
 ####   1) Add dependency
 ``` scala
 <dependency>
-    <groupId>com.zhaimi</groupId>
-    <artifactId>zm-message</artifactId>
+    <groupId>atterlab</groupId>
+    <artifactId>koper-core</artifactId>
     <version>1.1.0</version>
 </dependency>
 <dependency>
-    <groupId>com.zhaimi</groupId>
-    <artifactId>zm-message-kafka</artifactId>
+    <groupId>atterlab</groupId>
+    <artifactId>koper-kafka</artifactId>
     <version>1.1.0</version>
 </dependency>
 ```
@@ -36,7 +36,7 @@ Create project "MemberSignup", and then follow the steps below
 context-data-producer.xml
 ``` java
 <beans>
-    <context:component-scan base-package="com.zhaimi"/>
+    <context:component-scan base-package="koper.*"/>
 
     <!-- 载入属性文件 -->
     <context:property-placeholder ignore-unresolvable="true" location="classpath:kafka/kafka-data-producer.properties"/>
@@ -92,7 +92,7 @@ public class MemberServiceImpl implements MemberService {
 
     @Autowired
     private MemberMapper memberMapper;
-    private static final String MEMBER_SIGNUP_TOPIC = "com.zhaimi.message.demo.message.notifyMemberAfterSignup";
+    private static final String MEMBER_SIGNUP_TOPIC = "koper.demo.message.notifyMemberAfterSignup";
 
     @Autowired
     private MessageSender messageSender;
@@ -111,13 +111,13 @@ public class MemberServiceImpl implements MemberService {
 ####   1) Add dependecny
 ``` scala
 <dependency>
-    <groupId>com.zhaimi</groupId>
-    <artifactId>zm-message</artifactId>
+    <groupId>atterlab</groupId>
+    <artifactId>koper-core</artifactId>
     <version>1.1.0</version>
 </dependency>
 <dependency>
-    <groupId>com.zhaimi</groupId>
-    <artifactId>zm-message-kafka</artifactId>
+    <groupId>atterlab</groupId>
+    <artifactId>kopre-kafka</artifactId>
     <version>1.1.0</version>
 </dependency>
 ```
@@ -127,16 +127,16 @@ public class MemberServiceImpl implements MemberService {
 context-data-consumer.xml
 ``` java
 <beans>
-    <context:component-scan base-package="com.zhaimi">
+    <context:component-scan base-package="koper.*">
         <!-- ignore this class because this file is prepared for consumer.  -->
-        <context:exclude-filter type="assignable" expression="com.zhaimi.test.koper.message.MsgProducer"/>
+        <context:exclude-filter type="assignable" expression="koper.message.MsgProducer"/>
     </context:component-scan>
 
     <!-- 载入属性文件 -->
     <context:property-placeholder ignore-unresolvable="true" location="classpath:kafka/kafka-data-consumer.properties"/>
 
     <!-- 消息监听者收集器 -->
-    <bean id="messageListenerBeanPostProcessor" class="com.zhaimi.message.MessageListenerBeanPostProcessor"/>
+    <bean id="messageListenerBeanPostProcessor" class="koper.MessageListenerBeanPostProcessor"/>
 
     <bean id="consumerProperties" class="org.springframework.beans.factory.config.PropertiesFactoryBean">
         <property name="properties">
@@ -150,21 +150,21 @@ context-data-consumer.xml
         </property>
     </bean>
 
-    <bean id="router" class="com.zhaimi.message.router.RandomRouter"/>
+    <bean id="router" class="koper.router.RandomRouter"/>
 
-    <bean id="messageCenter" class="com.zhaimi.message.DefaultMessageCenter">
+    <bean id="messageCenter" class="koper.DefaultMessageCenter">
         <constructor-arg index="0" value="1"/>
         <constructor-arg index="1" ref="router"/>
     </bean>
 
-    <bean id="consumerLauncher" class="com.zhaimi.message.client.DefaultConsumerLauncher">
+    <bean id="consumerLauncher" class="koper.client.DefaultConsumerLauncher">
         <property name="properties" ref="consumerProperties"/>
         <property name="autoStart" value="true"/>
         <property name="partitions" value="${num.partitions}"/>
         <property name="dispatcherThreads" value="${dispatcherThreads}"/>
         <property name="messageCenter" ref="messageCenter"/>
-        <property name="messageReceiverClass" value="com.zhaimi.message.kafka.KafkaReceiver"/>
-        <property name="messageDispatcherClass" value="com.zhaimi.message.DefaultMessageDispatcher"/>
+        <property name="messageReceiverClass" value="koper.kafka.KafkaReceiver"/>
+        <property name="messageDispatcherClass" value="koper.DefaultMessageDispatcher"/>
     </bean>
 </beans>
 ```
@@ -193,7 +193,7 @@ public class MemberSignupListener extends AbstractMessageListener {
 
     private final Logger logger = LoggerFactory.getLogger(getClass());
 
-    @Listen(topic = "com.zhaimi.message.demo.message.notifyMemberAfterSignup")
+    @Listen(topic = "koper.demo.message.notifyMemberAfterSignup")
     @Override
     public void onMessage(String msg) {
         logger.info("Got msg, msg: {}", msg);
@@ -294,18 +294,18 @@ the response method would be
 #### 1) Add dependency
  ``` java
 <dependency>
-    <groupId>com.zhaimi</groupId>
-    <artifactId>zm-message</artifactId>
+    <groupId>atterlab</groupId>
+    <artifactId>koper-core</artifactId>
     <version>1.0.0</version>
 </dependency>
 <dependency>
-    <groupId>com.zhaimi</groupId>
-    <artifactId>zm-message-dataevent</artifactId>
+    <groupId>atterlab</groupId>
+    <artifactId>koper-dataevent</artifactId>
     <version>1.0.0</version>
 </dependency>
 <dependency>
-    <groupId>com.zhaimi</groupId>
-    <artifactId>zm-message-kafka</artifactId>
+    <groupId>atterlab</groupId>
+    <artifactId>koper-kafka</artifactId>
     <version>1.0.0</version>
 </dependency>
 ```
@@ -316,7 +316,7 @@ context-data-producer.xml
 
  ``` java
 <beans>
-    <context:component-scan base-package="com.zhaimi"/>
+    <context:component-scan base-package="koper.*"/>
     <!-- 载入属性文件 -->
     <context:property-placeholder ignore-unresolvable="true" location="classpath:kafka/kafka-data-producer.properties"/>
 
@@ -333,7 +333,7 @@ context-data-producer.xml
         </property>
     </bean>
 
-    <bean id="messageSender" class="com.zhaimi.message.kafka.KafkaSender">
+    <bean id="messageSender" class="koper.kafka.KafkaSender">
         <property name="properties" ref="producerProperties"/>
     </bean>
 </beans>
@@ -346,14 +346,14 @@ AOP machanism is used to trigger data event when method is invoked.
     <!-- 启动AspectJ支持 -->
     <aop:aspectj-autoproxy/>
 
-    <bean id="beforeSendMessageAdvice" class="com.zhaimi.message.aop.SendMsgBeforeInvokeAdvice"/>
-    <bean id="afterSendMessageAdvice" class="com.zhaimi.message.aop.SendMsgAfterInvokeAdvice"/>
-    <bean id="exceptionSendMessageAdvice" class="com.zhaimi.message.aop.SendMsgAfterExceptionAdvice"/>
+    <bean id="beforeSendMessageAdvice" class="koper.aop.SendMsgBeforeInvokeAdvice"/>
+    <bean id="afterSendMessageAdvice" class="koper.aop.SendMsgAfterInvokeAdvice"/>
+    <bean id="exceptionSendMessageAdvice" class="koper.aop.SendMsgAfterExceptionAdvice"/>
 
     <aop:config>
         <!-- 方法调用后发送消息 -->
         <aop:pointcut id="insertAfterSendMsgPointCut"
-                      expression="execution(* com.zhaimi..mapper.impl.*MapperImpl.insert*(..))"/>
+                      expression="execution(* koper..mapper.impl.*MapperImpl.insert*(..))"/>
 
         <!-- 2. after 切面 -->
         <aop:aspect id="insertAfterSendMsgPointCutAspect" ref="afterSendMessageAdvice">
@@ -409,9 +409,9 @@ public class OrderMapperImpl implements OrderMapper {
 ####  1) Add dependency
  ``` java
 <dependency>
-    <groupId>com.zhaimi</groupId>
-    <artifactId>zm-message</artifactId>
-    <version>${zm-message-version}</version>
+    <groupId>atterlab</groupId>
+    <artifactId>koper-core</artifactId>
+    <version>${koper-version}</version>
 </dependency>
 <dependency>
     <groupId>com.zhaimi</groupId>
@@ -430,7 +430,7 @@ context-data-consumer.xml
 
 ``` java
 <beans>
-    <context:component-scan base-package="com.zhaimi">
+    <context:component-scan base-package="koper.*">
         <!-- ignore this class because this file is prepared for consumer.  -->
         <context:exclude-filter type="assignable" expression="com.zhaimi.message.demo.message.service.MemberService"/>
     </context:component-scan>
