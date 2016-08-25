@@ -2,9 +2,9 @@ English | [中文](https://github.com/KoperGroup/koper/wiki/主页)
  
 Koper is a MQ-based and event-driven distributed framework.
 
-* [Quick Start](https://github.com/ZhaimeGroup/koper/wiki/Quick-Start)
-* [User Guide](https://github.com/ZhaimeGroup/koper/wiki/User-Guide)
-* [Developer Guide](https://github.com/ZhaimeGroup/koper/wiki/Developer-Guide)
+* [Quick Start](https://github.com/KoperGroup/koper/wiki/Quick-Start)
+* [User Guide](https://github.com/KoperGroup/koper/wiki/User-Guide)
+* [Developer Guide](https://github.com/KoperGroup/koper/wiki/Developer-Guide)
   
 # What does Koper look like?
 
