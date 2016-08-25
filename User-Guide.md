@@ -113,12 +113,12 @@ public class MemberServiceImpl implements MemberService {
 <dependency>
     <groupId>atterlab</groupId>
     <artifactId>koper-core</artifactId>
-    <version>1.1.0</version>
+    <version>1.2.0</version>
 </dependency>
 <dependency>
     <groupId>atterlab</groupId>
     <artifactId>kopre-kafka</artifactId>
-    <version>1.1.0</version>
+    <version>1.2.0</version>
 </dependency>
 ```
 
@@ -296,17 +296,17 @@ the response method would be
 <dependency>
     <groupId>atterlab</groupId>
     <artifactId>koper-core</artifactId>
-    <version>1.0.0</version>
+    <version>1.2.0</version>
 </dependency>
 <dependency>
     <groupId>atterlab</groupId>
     <artifactId>koper-dataevent</artifactId>
-    <version>1.0.0</version>
+    <version>1.2.0</version>
 </dependency>
 <dependency>
     <groupId>atterlab</groupId>
     <artifactId>koper-kafka</artifactId>
-    <version>1.0.0</version>
+    <version>1.2.0</version>
 </dependency>
 ```
 
@@ -411,17 +411,17 @@ public class OrderMapperImpl implements OrderMapper {
 <dependency>
     <groupId>atterlab</groupId>
     <artifactId>koper-core</artifactId>
-    <version>${koper-version}</version>
+    <version>1.2.0</version>
 </dependency>
 <dependency>
     <groupId>atterlab</groupId>
-    <artifactId>zm-message-dataevent</artifactId>
-    <version>1.0.0</version>
+    <artifactId>koper-dataevent</artifactId>
+    <version>1.2.0</version>
 </dependency>
 <dependency>
     <groupId>atterlab</groupId>
-    <artifactId>zm-message-kafka</artifactId>
-    <version>${zm-message-kafka-version}</version>
+    <artifactId>koper-kafka</artifactId>
+    <version>1.2.0</version>
 </dependency>
 ```
 #### 2) Consumer config
