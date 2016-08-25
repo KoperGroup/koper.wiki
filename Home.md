@@ -22,7 +22,7 @@ A consumer subscribes the topic and handle the message.
     @Autowired
     private SmsService smsService;
 
-    @Listen(topic = "zhaimi.memberSignup")
+    @Listen(topic = "koper.memberSignup")
     public void onMessage(String msg) {
         smsService.sendSms(msg);
     }
