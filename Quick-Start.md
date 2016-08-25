@@ -13,7 +13,7 @@ Kafka & ZooKeeper |                 |
 
 1) Git: download source code 
 ``` java
-git clone git@github.com:zhaime/koper.git
+git clone git@github.com:KoperGroup/koper.git
 ```
 
 2) Maven: compile and install to your repo
@@ -134,7 +134,7 @@ public class MemberSignUpListenerDemo {
     * It means launch Kafka Receiver
 * 2. Execute MemberSignUpDemo.main second
     * It will send message to kafka.
-    * Topic: com.zhaimi.message.demo.message.notifyMemberAfterSignup.
+    * Topic: koper.demo.message.notifyMemberAfterSignup.
     * Message: "Signed up successfully! 15097300863".
 
 At the same time, observe the log of the console, 
