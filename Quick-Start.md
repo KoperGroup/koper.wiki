@@ -5,7 +5,8 @@ Name         |   Version       |
 :------------|:---------------:|
 JDK          |        1.8+     |
 Spring       |      4.1.2+     |
-Kafka & ZooKeeper |                 |
+Kafka        |    2.9.2        |
+ZooKeeper    |    0.8.2        |
 
 ## 1.2 Get Started with Koper
 
