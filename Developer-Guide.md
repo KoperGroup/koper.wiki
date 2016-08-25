@@ -20,7 +20,7 @@
 
 #### 2.4 Transmition Protocol
  Json style MsgBean protocol.
- Refer to [MsgBean](https://github.com/KoperGroup/koper/blob/master/koper-core/src/main/java/com/zhaimi/message/MsgBean.java)
+ Refer to [MsgBean](https://github.com/KoperGroup/koper/blob/master/koper-core/src/main/java/koper/message/MsgBean.java)
 
 ### 3. Contribute other MQ provider
  Koper provides a Kafka provider implementation by default, but also provides high extensibility. You can implement other MQ provider easily, such as RabbitMQ, RocketMQ, ActiveMQ etc.
@@ -30,9 +30,9 @@
  For examele, if you need to integrated with legacy RabbitMQ, you just need to write two provider classes 
  ```RabbitSender``` and ```RabbitReceiver``` by implementing two interfaces:
 
-[MessageSender](https://github.com/KoperGroup/koper/blob/master/koper-core/src/main/java/com/zhaimi/koper/sender/MessageSender.java): `public interface MessageSender `
+[MessageSender](https://github.com/KoperGroup/koper/blob/master/koper-core/src/main/java/koper/sender/MessageSender.java): `public interface MessageSender `
 
-[MessageReceiver](https://github.com/KoperGroup/koper/blob/master/koper-core/src/main/java/com/zhaimi/koper/client/MessageReceiver.java): `public interface MessageReceiver `
+[MessageReceiver](https://github.com/KoperGroup/koper/blob/master/koper-core/src/main/java/koper/client/MessageReceiver.java): `public interface MessageReceiver `
  
- Write another provider, refer to the source code of Kafka provider for more details. [KafkaSender](https://github.com/KoperGroup/koper/blob/master/koper-kafka/src/main/java/com/zhaimi/koper/kafka/KafkaSender.java), [KafkaReceiver](https://github.com/KoperGroup/koper/blob/master/koper-kafka/src/main/java/com/zhaimi/koper/kafka/KafkaReceiver.java).
+ Write another provider, refer to the source code of Kafka provider for more details. [KafkaSender](https://github.com/KoperGroup/koper/blob/master/koper-kafka/src/main/java/koper/kafka/KafkaSender.java), [KafkaReceiver](https://github.com/KoperGroup/koper/blob/master/koper-kafka/src/main/java/koper/kafka/KafkaReceiver.java).
  
