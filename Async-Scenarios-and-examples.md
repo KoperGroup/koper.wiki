@@ -63,7 +63,7 @@ public class UpdateItemsListener extends AbstractMessageListener {
 ###4. Business Monitor and Alarm
 ```Java
 @Component
-@DataListener(dataObject = "com.zhaimi.message.demo.dataevent.dao.impl.OrderMapperImpl")
+@DataListener(dataObject = "koper.demo.dataevent.dao.impl.OrderMapperImpl")
 public class OrderListener  {
     // Counter plus 1 to redis cache with key "order_totals"
     // You can get "order_totals" to show Total Order Number on another place
