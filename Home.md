@@ -11,7 +11,7 @@ Koper is a MQ-based and event-driven distributed framework.
 ## 1. Listener Model
 Member signup example. When a member signups, a message is send to MQ.
 ```Java
-   messageSender.send("zhaimi.memberSignup", "Signed up successfully! " + member.getPhoneNo());
+   messageSender.send("koper.memberSignup", "Signed up successfully! " + member.getPhoneNo());
 ```
 A consumer subscribes the topic and handle the message.
 
@@ -42,7 +42,7 @@ orderDao.updateOrder( order);
  DataListener responds to the event.
  ``` java
  @Component
- @DataListener(dataObject = "com.zhaimi.message.demo.dataevent.dao.impl.OrderDaoImpl")
+ @DataListener(dataObject = "koper.demo.dataevent.dao.impl.OrderDaoImpl")
  public class OrderListener {
     // data event: onInsertOrder
     public void onInsertOrder(Order order) {
