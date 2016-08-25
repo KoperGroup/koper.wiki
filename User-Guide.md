@@ -54,7 +54,7 @@ context-data-producer.xml
         </property>
     </bean>
 
-    <bean id="messageSender" class="com.zhaimi.message.kafka.KafkaSender">
+    <bean id="messageSender" class="koper.message.kafka.KafkaSender">
         <property name="properties" ref="producerProperties"/>
     </bean>
 </beans>
@@ -414,12 +414,12 @@ public class OrderMapperImpl implements OrderMapper {
     <version>${koper-version}</version>
 </dependency>
 <dependency>
-    <groupId>com.zhaimi</groupId>
+    <groupId>atterlab</groupId>
     <artifactId>zm-message-dataevent</artifactId>
     <version>1.0.0</version>
 </dependency>
 <dependency>
-    <groupId>com.zhaimi</groupId>
+    <groupId>atterlab</groupId>
     <artifactId>zm-message-kafka</artifactId>
     <version>${zm-message-kafka-version}</version>
 </dependency>
@@ -432,14 +432,14 @@ context-data-consumer.xml
 <beans>
     <context:component-scan base-package="koper.*">
         <!-- ignore this class because this file is prepared for consumer.  -->
-        <context:exclude-filter type="assignable" expression="com.zhaimi.message.demo.message.service.MemberService"/>
+        <context:exclude-filter type="assignable" expression="koper.demo.message.service.MemberService"/>
     </context:component-scan>
 
     <!-- 载入属性文件 -->
     <context:property-placeholder ignore-unresolvable="true" location="classpath:kafka/kafka-data-consumer.properties"/>
 
     <!-- 消息监听者收集器-->
-    <bean id="messageListenerBeanPostProcessor" class="com.zhaimi.message.event.DataEventListenerPostProcessor"/>
+    <bean id="messageListenerBeanPostProcessor" class="koper.event.DataEventListenerPostProcessor"/>
 
     <bean id="consumerProperties" class="org.springframework.beans.factory.config.PropertiesFactoryBean">
         <property name="properties">
@@ -453,21 +453,21 @@ context-data-consumer.xml
         </property>
     </bean>
 
-    <bean id="router" class="com.zhaimi.message.router.RandomRouter"/>
+    <bean id="router" class="koper.router.RandomRouter"/>
 
-    <bean id="messageCenter" class="com.zhaimi.message.DefaultMessageCenter">
+    <bean id="messageCenter" class="koper.DefaultMessageCenter">
         <constructor-arg index="0" value="1"/>
         <constructor-arg index="1" ref="router"/>
     </bean>
 
-    <bean id="consumerLauncher" class="com.zhaimi.message.client.DefaultConsumerLauncher">
+    <bean id="consumerLauncher" class="koper.client.DefaultConsumerLauncher">
         <property name="properties" ref="consumerProperties"/>
         <property name="autoStart" value="true"/>
         <property name="partitions" value="${num.partitions}"/>
         <property name="dispatcherThreads" value="${dispatcherThreads}"/>
         <property name="messageCenter" ref="messageCenter"/>
-        <property name="messageReceiverClass" value="com.zhaimi.message.kafka.KafkaReceiver"/>
-        <property name="messageDispatcherClass" value="com.zhaimi.message.event.DataEventMessageDispatcher"/>
+        <property name="messageReceiverClass" value="koper.kafka.KafkaReceiver"/>
+        <property name="messageDispatcherClass" value="koper.event.DataEventMessageDispatcher"/>
     </bean>
 </beans>
 ```
@@ -490,7 +490,7 @@ dispatcherThreads=20
 
 ``` java
 @Component
-@DataListener(dataObject = "com.zhaimi.message.demo.dataevent.mapper.impl.OrderMapperImpl")
+@DataListener(dataObject = "koper.demo.dataevent.mapper.impl.OrderMapperImpl")
 public class OrderListener {
     public void onInsertOrder(Order order) {
         System.out.println("orderNo : " + order.getOrderNo());
@@ -546,7 +546,7 @@ public class OrderDataEventDemo {
 ```
   2) Run OrderDataEventDemo 
 * It will send a message to kafka after the method is invoked.
-    * Topic: com.zhaimi.message.demo.dataevent.mapper.impl.OrderMapperImpl.insertOrder
+    * Topic: koper.demo.dataevent.mapper.impl.OrderMapperImpl.insertOrder
 
 Listener console will print
 ``` java
