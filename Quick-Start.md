@@ -65,7 +65,7 @@ public class MemberService {
     @Autowired
     private MemberMapper memberMapper;
 
-    private static final String MEMBER_SIGNUP_TOPIC = "com.zhaimi.message.demo.message.notifyMemberAfterSignup";
+    private static final String MEMBER_SIGNUP_TOPIC = "koper.demo.message.notifyMemberAfterSignup";
 
     @Autowired
     private MessageSender messageSender;
@@ -89,7 +89,7 @@ public class MemberSignupListener extends AbstractMessageListener {
 
     private final Logger logger = LoggerFactory.getLogger(getClass());
 
-    @Listen(topic = "com.zhaimi.message.demo.message.notifyMemberAfterSignup")
+    @Listen(topic = "koper.demo.message.notifyMemberAfterSignup")
     @Override
     public void onMessage(String msg) {
         logger.info("Got msg, msg: {}", msg);
@@ -140,8 +140,3 @@ public class MemberSignUpListenerDemo {
 At the same time, observe the log of the console, 
 
 console should contain "`Got msg, msg: Signed up successfully! 15097300863`".
-
-
-
-
-
