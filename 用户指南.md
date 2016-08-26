@@ -54,7 +54,7 @@ context-data-producer.xml
         </property>
     </bean>
 
-    <bean id="messageSender" class="koper.message.kafka.KafkaSender">
+    <bean id="messageSender" class="koper.kafka.KafkaSender">
         <property name="properties" ref="producerProperties"/>
     </bean>
 </beans>
