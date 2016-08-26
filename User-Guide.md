@@ -23,12 +23,12 @@ Create project "MemberSignup", and then follow the steps below
 <dependency>
     <groupId>atterlab</groupId>
     <artifactId>koper-core</artifactId>
-    <version>1.1.0</version>
+    <version>1.2.0</version>
 </dependency>
 <dependency>
     <groupId>atterlab</groupId>
     <artifactId>koper-kafka</artifactId>
-    <version>1.1.0</version>
+    <version>1.2.0</version>
 </dependency>
 ```
 
