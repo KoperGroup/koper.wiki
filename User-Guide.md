@@ -430,10 +430,7 @@ context-data-consumer.xml
 
 ``` java
 <beans>
-    <context:component-scan base-package="koper.*">
-        <!-- ignore this class because this file is prepared for consumer.  -->
-        <context:exclude-filter type="assignable" expression="koper.demo.message.service.MemberService"/>
-    </context:component-scan>
+    <context:component-scan base-package="koper.*"/>
 
     <!-- 载入属性文件 -->
     <context:property-placeholder ignore-unresolvable="true" location="classpath:kafka/kafka-data-consumer.properties"/>
