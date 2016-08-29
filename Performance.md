@@ -19,30 +19,30 @@ In order to avoiding performance interference, we use separate hosts to run prod
 
 ### Scene 1：Performance Hostspot
 
-同时启动4个生产者进程，每个生产者使用1个线程，以间隔时间为0不间断发送消息；消费端通过 jprofiler 观察状态。
+We use 4 producer process to produce messages, each process run with 1 thread and 0ms sleeping time.
  
-在网络、CPU全负荷运行的状态下：
+When the CPU and network are all busy：
 ![](https://raw.githubusercontent.com/wiki/KoperGroup/koper/images/koper-nload.png)
 ![](https://raw.githubusercontent.com/wiki/KoperGroup/koper/images/koper-htop.png)
 
-调用耗时分布如下：
+The call tree is below：
 ![](https://raw.githubusercontent.com/wiki/KoperGroup/koper/images/koper-stack.png)
 
-线程状态如下：
+The threads status is：
 ![](https://raw.githubusercontent.com/wiki/KoperGroup/koper/images/koper-thread.png)
 
-### 场景2：最大吞吐
+### Scene 2：Maximum Throughput
 
-同时启动4个生产者进程，每个生产者使用1个线程，以间隔时间为0不间断发送消息。
+We use 4 producer process to produce messages, each process run with 1 thread and 0ms sleeping time.
 
-消费者在不同的 DispatcherThreads 下吞吐情况如下：
+The throughput of consumer under different DispatcherThreads is shown below:
 
-分发器线程DispatcherThreads数 | 吞吐量 | 消费耗时
+DispatcherThreads num | Throughput | Dispatch time
 --- | --- | --- 
 1	| 20000 TPS	| 0 ms
 16	| 45000 TPS	| 1 ms
 32	| 50251 TPS	| 1 ms
-32（不开启 jprofiler）	| 60000 TPS	| 1 ms
+32（without jprofiler）	| 60000 TPS	| 1 ms
 48	| 41493 TPS	| 1 ms
 
 ### 场景3：接收耗时
