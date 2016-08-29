@@ -45,11 +45,11 @@ DispatcherThreads num | Throughput | Dispatch time
 32（without jprofiler）	| 60000 TPS	| 1 ms
 48	| 41493 TPS	| 1 ms
 
-### 场景3：接收耗时
+### Scene 3：Receiving Time
 
-启动一个生产者进程，每个生产者使用2个线程，以间隔时间为200ms发送消息，记录消息的平均收发耗时。
+We start 1 producer process, each process run with 2 threads and 200ms sleeping time.
  
-生产者默认参数：
+Default Producer Config：
 
 ```
 compression.codec = none
@@ -57,7 +57,7 @@ batch.num.messages = 200
 send.buffer.bytes = 100*1024
 ```
 
-生产者优化参数：
+Optimized Producer Config：
 
 ```
 compression.codec = gzip
@@ -65,18 +65,18 @@ batch.num.messages = 1
 send.buffer.bytes = 128
 ```
 
-测试结果：
+Results：
 
-compression.codec | batch.num.messages | send.buffer.bytes | 收发时间
+compression.codec | batch.num.messages | send.buffer.bytes | Receiving Time
 --- | --- | --- |---
 none	| 200	| 100*1024	| 200 ms
 gzip	| 1	| 128	| 18 ms
 
 
-## 测试结论
+## Conclusion
 
-1. koper 框架性能热点主要在使用 fastjson 序列化和反序列化的部分
-2. koper 框架的吞吐率受到 dispatcher 的个数配置影响，按照经验值在 kafka channel 数量两倍的时候吞吐率最高
-3. koper 框架的本地分发开销相当低，只有0~1ms
-4. koper 框架接收消息的实时性良好
-5. kafka 生产者的参数会影响消息收发的实时性，当批次最小发送数和发送缓存都较小的时候，消息能够更快到达消费者
+1. The hotspot of Koper is serialization and deserialization with fastjson
+2. The throughput is influenced by dispatcher number, it usually reaches the maximum value when dispatcher number is double as the kafka partition number
+3. The local dispatch time of Koper is very low
+4. The receiving delay of Koper is also very low
+5. The parameters of kafka producer affect the receiving delay, choosing smaller batch.num.messages and send.buffer.bytes can make the delay lesser
