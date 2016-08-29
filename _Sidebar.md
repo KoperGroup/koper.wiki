@@ -1,7 +1,8 @@
 [**Home**](Home)
-* [Quick Start](Quick Start)
-* [User Guide](User Guide)
+- [Quick Start](Quick Start)
+- [User Guide](User Guide)
     * [Async Scenarios and examples](Async Scenarios and examples)
+- [Performance](Performance)
 - [Developer Guide](Developer Guide)
 - [QA]()
 
